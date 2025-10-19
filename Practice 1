@@ -1,0 +1,43 @@
+//app.jsk
+import React, { useState } from "react";
+import "./App.css";
+
+function App() {
+  const [products] = useState([
+    { name: "Laptop", price: 1200 },
+    { name: "Mouse", price: 25 },
+    { name: "Keyboard", price: 45 },
+  ]);
+
+  return (
+    <div className="app-container">
+      <h1>Product List</h1>
+      <div className="product-list">
+        {products.map((product, index) => (
+          <div key={index} className="product-box">
+            <h2>{product.name}</h2>
+            <p>Price: ${product.price}</p>
+            <button onClick={() => alert(`You bought ${product.name}!`)}>
+              Buy Now
+            </button>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+//main.jsk
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
+import "./index.css";
+
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+
+
+export default App;
